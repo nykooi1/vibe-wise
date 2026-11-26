@@ -4,7 +4,7 @@
 
 **You build. AI writes.**
 
-A plugin for **Claude Code** and **Codex** that puts learning first and keeps you in control while AI writes the code you designed. The AI **asks for your approach first**, helps you examine tradeoffs, and explains unfamiliar concepts. You shape the design and decide when it's ready to implement. The AI writes the code, then explains what it changed and why.
+A plugin for **Claude Code**, **Codex**, and **OpenCode** that puts learning first and keeps you in control while AI writes the code you designed. The AI **asks for your approach first**, helps you examine tradeoffs, and explains unfamiliar concepts. You shape the design and decide when it's ready to implement. The AI writes the code, then explains what it changed and why.
 
 For anyone who wants to learn as they build—whether you're an aspiring engineer, a junior developer, or an experienced engineer exploring an unfamiliar stack. Practice planning how the pieces fit together, anticipating failures, and checking the result while keeping ownership of the decisions.
 
@@ -13,6 +13,7 @@ For anyone who wants to learn as they build—whether you're an aspiring enginee
 - [Get started](#get-started)
   - [Claude Code](#claude-code)
   - [Codex](#codex)
+  - [OpenCode](#opencode)
 - [What it feels like](#what-it-feels-like)
 - [Make it yours](#make-it-yours)
 - [Updating](#updating)
@@ -20,11 +21,12 @@ For anyone who wants to learn as they build—whether you're an aspiring enginee
 
 ## Get started
 
-You need an up-to-date [Claude Code](https://code.claude.com/docs/en/setup) or
-[Codex](https://developers.openai.com/codex), and
+You need an up-to-date [Claude Code](https://code.claude.com/docs/en/setup),
+[Codex](https://developers.openai.com/codex), or
+[OpenCode](https://opencode.ai/docs/), and
 [Python 3](https://www.python.org/downloads/). In Claude Code, VibeWise uses Python
 to restore learning context and reset learning notes. In Codex, only reset needs it.
-No extra Python packages are needed.
+In OpenCode, reset and the parity test need it. No extra Python packages are needed.
 
 ### Claude Code
 
@@ -89,6 +91,34 @@ mode. It resumes from your saved notes without repeating setup. To reset, run
 
 In Codex, the commands in this guide use `$` instead of `/`: `/vibe-wise:learn`
 becomes `$vibe-wise:learn`.
+
+### OpenCode
+
+The OpenCode port lives in [`ports/opencode/`](ports/opencode/README.md). It
+reads the guides in `skills/` and the reset hook in `hooks/` directly, so there
+is no second copy of the guides.
+
+Add the port to the `plugins` array in `opencode.json` or in the global
+`~/.config/opencode/opencode.json`:
+
+```json
+{
+  "plugins": ["/absolute/path/to/vibe-wise/ports/opencode"]
+}
+```
+
+Or install it from Git:
+
+```sh
+opencode plugin add "github:nykooi1/vibe-wise::path:ports/opencode"
+```
+
+Reload OpenCode, then run `/vibe-wise/learn` in your project. Run it again at
+the start of each session, or when learning mode is lost. To reset, run
+`/vibe-wise/reset`. Claude Code, Codex, and OpenCode share the same
+`.vibe-wise/` notes.
+
+Python 3 is required for reset.
 
 ## What it feels like
 

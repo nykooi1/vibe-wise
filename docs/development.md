@@ -26,6 +26,26 @@ Reset tests cover read-only preview, confirmed backup/reset, stale confirmation,
 legacy and partial notes, nested projects, repeated backups, rejected symlinks,
 backup/write failures, and restoring incomplete onboarding after reset.
 
+## OpenCode port
+
+The port has its own Node tests. Run them from the port directory:
+
+```sh
+cd ports/opencode
+npm test
+```
+
+The suite has 38 tests. The parity test calls `python3` and checks the
+JavaScript state lookup against `hooks/session_start.py`. It skips when Python
+is unavailable.
+
+Run the host smoke test with a local OpenCode server:
+
+```sh
+cd ports/opencode
+npm run smoke
+```
+
 ## Conversation smoke tests
 
 Use an authenticated Claude Code session and temporary copies of projects.

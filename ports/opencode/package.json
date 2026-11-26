@@ -1,0 +1,19 @@
+{
+  "name": "opencode-vibe-wise",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VibeWise learning-first development for OpenCode",
+  "exports": "./index.js",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "*"
+  },
+  "license": "MIT"
+}
