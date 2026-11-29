@@ -46,6 +46,13 @@ cd ports/opencode
 npm run smoke
 ```
 
+Checked on 2026-11-29 with OpenCode 2.4.3: 38 Node tests and 40 Python tests
+pass. The smoke test finds the commands, the skills, and the active plugin. The
+Learn skill loads. A prompt in a project with active notes sends the restore
+note to the model. Reset shows a form with Cancel and Reset learning. Reset
+learning saves the three original notes and loads the Learn skill. Cancel leaves
+the notes unchanged.
+
 ## Conversation smoke tests
 
 Use an authenticated Claude Code session and temporary copies of projects.

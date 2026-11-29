@@ -6,8 +6,8 @@ repository. It shares the same `.vibe-wise/` notes as Claude Code and Codex.
 
 ## Requirements
 
-- OpenCode 2.2.6, 2.3.0, and 2.3.2 were tested. The port uses the V2 plugin
-  API.
+- OpenCode 2.2.6, 2.3.0, 2.3.2, and 2.4.3 were tested. The port uses the V2
+  plugin API.
 - Node 18 or newer for the tests.
 - Python 3 for reset and the parity test.
 
